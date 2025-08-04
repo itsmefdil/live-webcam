@@ -1,0 +1,23 @@
+services:
+  webcam-stream:
+    build: .
+    container_name: webcam-streaming
+    ports:
+      - "5001:5001"
+    devices:
+      - /dev/video0:/dev/video0  # USB webcam device
+    volumes:
+      - .:/app
+    environment:
+      - FLASK_ENV=production
+      - OPENCV_FFMPEG_CAPTURE_OPTIONS=video_codec;h264_v4l2m2m
+    restart: unless-stopped
+    privileged: true  # Required for camera access
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
