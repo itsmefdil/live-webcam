@@ -17,4 +17,4 @@ A simple Python Flask application that streams live video from a USB webcam to a
 - USB webcam
 - Web browser
 
-## Installation
+
